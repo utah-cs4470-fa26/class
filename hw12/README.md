@@ -67,7 +67,8 @@ The grader's `hw12/` folder has six directories:
 - `sum/` (Part 3): sum loops
 - `array/` (Part 4): array loops and more indexing
 - `args/` (Part 5): uses of args and argnum, more array indexing
-- `fuzzer/` (Part 6): 10 easier and 10 harder auto-generated files
+- `fuzzer/` (Part 6): 10 easier and ~10~ 7 harder auto-generated files
+  - EDIT: 
 
 You can run these tests on your computer by downloading the
 auto-grader and running it like so:
@@ -82,7 +83,7 @@ This assignment is due Friday November 20.
 We are happy to discuss problems and solutions with you on Discord, in
 office hours, or by appointment.
 
-Most tests are worth 1% of the total. The fuzzer tests are worth 0.5% each.
+Most tests are worth 1% of the total. The fuzzer tests are worth about 0.5% each.
 
 | Weight | Function     |
 |--------|--------------|
