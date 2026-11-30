@@ -67,8 +67,8 @@ The grader's `hw12/` folder has six directories:
 - `sum/` (Part 3): sum loops
 - `array/` (Part 4): array loops and more indexing
 - `args/` (Part 5): uses of args and argnum, more array indexing
-- `fuzzer/` (Part 6): 10 easier and ~10~ 7 harder auto-generated files
-  - EDIT: 
+- `fuzzer/` (Part 6): 10 easier and ~10~ 6 harder auto-generated files
+  - **EDIT Nov 30**: Deleted 4 fuzzer tests with type errors.
 
 You can run these tests on your computer by downloading the
 auto-grader and running it like so:
