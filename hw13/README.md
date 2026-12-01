@@ -12,7 +12,7 @@ Add the following optimizations to your compiler:
  - P5. Reducing array copies for indexing (`ok5`)
    + Instead of popping indices one-by-one HW12 style, you must pop all with one `add rsp _` instruction
 
-The 5 parts of this assignment are NOT independent.
+The five parts of this assignment are NOT independent.
 For example, Parts 3 and 4 depend on one another.
 
 
@@ -59,7 +59,7 @@ Modify your `cg_int_expr` and `cg_bool_expr` functions to use
 immediates for constants that fit in 32 bits. If the constant does not
 fit in 32 bits, continue to use the slower load-from-constant code. In
 many languages, you can test if a value fits into 32 bits like this
-(_make sure this computation happens with 64-bit integers):
+(_make sure this computation happens with 64-bit integers_):
 
     x & ((1 << 31) - 1) == x
 
@@ -321,6 +321,30 @@ total SPACE to free and output one instruction: `add rsp SPACE`.
 The reason this optimization is important is that we expect a lot of important
 code, like a matrix multiply, to index into arrays inside a tight loop.
 Moreover, arrays can be big. Copying arrays is a waste.
+
+
+# Organizing your code
+
+All of the parts of this assignment require you to modify the code
+generation phase in your compiler. We recommend adding an
+`optimization_level` field to your `Assembly` object, initialized in the
+constructor based on command-line arguments, and then having the various
+`codegen_xxx` function check that field to determine whether to enable these
+optimizations.
+
+Broadly, peephole optimizations will look like this:
+
+    class Function:
+        def codegen_int_expr(expr : Expr) -> list[str]:
+            if self.assembly.optimization_level >= 1:
+                # generate optimized assembly
+                return
+            # generate unoptimized assembly
+
+In the simpler peephole optimizations, the `if` statement at the top
+is the only thing you are adding. In more complex ones, you may need
+to have more complex logic---but whatever logic you add, you should
+keep the un-optimized form of the code unchanged from what you have now.
 
 
 # Testing your code
