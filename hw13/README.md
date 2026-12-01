@@ -90,8 +90,12 @@ Without optimizations, this results in the following assembly code:
 
 None of this code is necessary, because the representation of a
 boolean is already a 64-bit integer containing either 1 (for true) or
-0 (for false). Add code to `cg_if_expr` to recognize the specific
-pattern above and replace it with just the computation of `b`.
+0 (for false).
+
+Your task is to add code to `cg_if_expr` to recognize the branches
+shown above (`1`, `0`) and replace the entire `if` codegen with
+just the computation for `b`. Note that `b` might be a complex expression
+rather than a simple variable reference.
 
 The result is much less code, fewer reads from the data section, and fewer
 jumps (which avoids polluting the CPU's branch prediction register).
