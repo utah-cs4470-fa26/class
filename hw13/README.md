@@ -286,13 +286,16 @@ When optimizations are enabled, *if the array is a local variable*, do
 not copy it to the top of the stack. Instead, set `GAP` to be the 8
 times the rank of the array *plus* the difference between the array's
 offset from `RBP` and the stack size at the beginning of
-`cg_array_index_expr`. For example, if the current stack size is 48
-bytes, and the array is at `RBP + 16`, meaning an offset of -16, and
-the array has size 24 bytes, then the `GAP` should be the array offset
-should be 48 - (-16) + 24 = 88.
+`cg_array_index_expr`.
 
-When this optimization is enabled, since you don't copy the array to
-the top of the stack, make sure you also don't free it! Also make sure
+- For example, if the current stack size is 48
+    bytes, and the array is at `RBP + 16`, meaning an offset of -16, and
+    the array has size 24 bytes, then the `GAP` should be the array offset
+    should be 48 - (-16) + 24 = 88.
+
+When this optimization is enabled,
+**make sure you also don't free the array** like before.
+Also make sure
 this optimization works together with all earlier optimizations, such
 as the better array indexing and the multiplication-to-shifts
 optimization.
@@ -301,7 +304,7 @@ The upshot of this optimization is that we read the array bounds and
 pointer out of whereever the array is located on the stack, even if
 it's not at the top of the stack.
 
-In addition, when you pop indices after the array access, you must pop all at
+**One more thing to change:** when you pop indices after the array access, you must pop all at
 once instead of outputting several `add rsp _` instructions. Calculate the
 total SPACE to free and output one instruction: `add rsp SPACE`.
 
