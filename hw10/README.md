@@ -4,28 +4,27 @@ Assignment 10: Assembly Expressions
 Compile an expression-heavy subset of JPL to x86_64 assembly.
 
 ```
-cmd : show <expr>
+cmd ::= show <expr>
 
-expr : <integer>
-     | <float>
-     | true
-     | false
+expr ::= <integer>
+       | <float>
+       | true
+       | false
 
-expr : - <expr>
-     | ! <expr>
-     | <expr> + <expr>
-     | <expr> - <expr>
-     | <expr> * <expr>
-     | <expr> / <expr>
-     | <expr> % <expr>
-     | <expr> < <expr>
-     | <expr> > <expr>
-     | <expr> == <expr>
-     | <expr> != <expr>
-     | <expr> <= <expr>
-     | <expr> >= <expr>
-
-expr : [ <expr> , ... ]
+expr ::= - <expr>
+       | ! <expr>
+       | <expr> + <expr>
+       | <expr> - <expr>
+       | <expr> * <expr>
+       | <expr> / <expr>
+       | <expr> % <expr>
+       | <expr> < <expr>
+       | <expr> > <expr>
+       | <expr> == <expr>
+       | <expr> != <expr>
+       | <expr> <= <expr>
+       | <expr> >= <expr>
+       | [ <expr> , ... ]
 ```
 
 The expressions are roughly grouped from easiest to hardest.

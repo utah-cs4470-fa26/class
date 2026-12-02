@@ -8,48 +8,49 @@ Except for half the fuzzer tests, nothing in this assignment
 depends on user-defined JPL functions.
 
 ```diff
-cmd : show <expr>
-    | let <lvalue> = <expr>
-    | fn <variable> ( <binding> , ... ) : <type> { ;
-          <stmt> ; ... ;
-      }
+cmd ::= show <expr>
+      | let <lvalue> = <expr>
+      | fn <variable> ( <binding> , ... ) : <type> { ;
+            <stmt> ; ... ;
+        }
 
-stmt : let <lvalue> = <expr>
-     | return <expr>
+stmt ::= let <lvalue> = <expr>
+       | return <expr>
 
-lvalue : <variable>
-       | <variable> [ <variable> , ... ]
+lvalue ::= <variable>
+         | <variable> [ <variable> , ... ]
 
-binding : <lvalue> : <type>
+binding ::= <lvalue> : <type>
 
-type : int
-     | bool
-     | float
-     | <type> [ , ... ]
+type ::= int
+       | bool
+       | float
+       | void
+       | <type> [ , ... ]
 
- expr : <variable>
-      | <integer>
-      | <float>
-      | true
-      | false
-      | - <expr>
-      | ! <expr>
-      | <expr> + <expr>
-      | <expr> - <expr>
-      | <expr> * <expr>
-      | <expr> / <expr>
-      | <expr> % <expr>
-      | <expr> < <expr>
-      | <expr> > <expr>
-      | <expr> == <expr>
-      | <expr> != <expr>
-      | <expr> <= <expr>
-      | <expr> >= <expr>
-      | [ <expr> , ... ]
-+     | if <expr> then <expr> else <expr>
-+     | <expr> [ <expr> , ... ]
-+     | array [ <variable> : <expr> , ... ] <expr>
-+     | sum [ <variable> : <expr> , ... ] <expr>
+ expr ::= <variable>
+        | <integer>
+        | <float>
+        | true
+        | false
+        | - <expr>
+        | ! <expr>
+        | <expr> + <expr>
+        | <expr> - <expr>
+        | <expr> * <expr>
+        | <expr> / <expr>
+        | <expr> % <expr>
+        | <expr> < <expr>
+        | <expr> > <expr>
+        | <expr> == <expr>
+        | <expr> != <expr>
+        | <expr> <= <expr>
+        | <expr> >= <expr>
+        | [ <expr> , ... ]
++       | if <expr> then <expr> else <expr>
++       | <expr> [ <expr> , ... ]
++       | array [ <variable> : <expr> , ... ] <expr>
++       | sum [ <variable> : <expr> , ... ] <expr>
 ```
 
 More info: [hints.md](./hints.md)
