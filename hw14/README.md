@@ -57,7 +57,7 @@ a cache-efficient way. In a `sum` loop over floating-point values,
 that's because floating-point addition isn't associative, so we can't
 change the order of floating-point summations.
 
-For example, consider matrix multiplication:
+For example, consider matrix multiplication computing a `float`:
 
     array[i : L, j : N] sum[k : M] A[i, k] * B[k, j]
 
@@ -67,7 +67,7 @@ Here the graph nodes are `i`, `j`, and `k`, and the edges are:
 - The index `B[k, j]` creates the edge (`k`, `j`)
 - The `array[i : L, j : N] ...` loop creates the edge (`i`, `j`)
 
-Here's another example, from a neural network inference routine:
+Here's another example, from a neural network inference routine computing a `float`:
 
     array[i : W, j : H] sum[i2 : W, j2 : H] input[i2, j2] * weights[i2, j2, i, j]
 
@@ -148,7 +148,7 @@ Important rules:
   elements, they add many edges.
 - If an array index is an integer or a variable that isn't in
   `tc_nodes`, it doesn't add any edges. Your recursive function will
-  probably need to passed the `tc_nodes` list to check this.
+  probably need the `tc_nodes` list to check this.
 
 Debugging hints: [hints.md](./hints.md).
 
@@ -241,7 +241,7 @@ like so:
 
 # Submission and grading
 
-This assignment is due Friday Dec 14.
+This assignment is due Friday Dec 11.
 
 | Weight | Function  |
 |--------|-----------|
